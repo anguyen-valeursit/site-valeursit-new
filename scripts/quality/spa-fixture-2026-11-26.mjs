@@ -1,7 +1,7 @@
 // SPA de test reproduisant le comportement du site : metadonnees posees en JS,
 // restaurees au demontage, canonical construit depuis une constante SITE_URL.
 // Usage : node spa.mjs [port] [mode]   mode = sain | casse | dev
-//   sain  : tout conforme, 10 routes, og:image bitmap par article
+//   sain  : tout conforme, 11 routes, og:image bitmap par article
 //   casse : canonical depuis location.origin, pas de restauration, /cv sans meta,
 //           og:image en SVG, titre de l article 03 trop long
 //   dev   : comme sain, mais sert /@vite/client (simule `vite dev`)
@@ -38,6 +38,7 @@ const ARTICLES = {
  'maitrise-dependances-03':{t:${casse
    ? "'Pourquoi la maitrise des dependances technologiques doit devenir un sujet de direction generale'"
    : "'Dependances IT : un sujet de direction generale'"},e:'Pourquoi l arbitrage des dependances releve du comite de direction et non de la seule DSI.',i:'/salle-direction-arbitrage'},
+ 'maitrise-dependances-04':{t:'Réversibilité : votre plan B est-il testé ?',e:'Une clause de réversibilité ne suffit pas pour garantir un plan B activable.',i:'/reversibilite-reunion-social'},
  'transformation-equipes':{t:'Transformation IT : comment faire equipe quand tout change',e:'Un retour d experience de Paris 2024 confronte a la realite d une direction IT en transformation.',i:'/transformation'},
  'dsi-business-partner':{t:'Le DSI, partenaire des metiers et acteur de la transformation',e:'La continuite de service reste un socle, la contribution du DSI s etend a la strategie.',i:'/dsi-bp'},
  'souverainete-numerique':{t:'Souverainete Numerique : Pourquoi il est temps d agir',e:'Analyse de la dependance technologique et de l importance de l autonomie strategique.',i:'/souverainete'},
@@ -102,7 +103,7 @@ rendre();
 </script></body></html>`;
 
 const ARTICLES_SITEMAP = ['maitrise-dependances-01','maitrise-dependances-02','maitrise-dependances-03',
-  'transformation-equipes','dsi-business-partner','souverainete-numerique','paris-2024'];
+  'maitrise-dependances-04','transformation-equipes','dsi-business-partner','souverainete-numerique','paris-2024'];
 
 const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

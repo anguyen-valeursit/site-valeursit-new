@@ -37,8 +37,8 @@ const CANONIQUE = 'https://valeurs-it.com';
 const BUNDLE_PRECEDENT = opt('bundle');
 const JSON_OUT = flag('json');
 
-// Les 10 URL attendues dans le sitemap, dans n'importe quel ordre.
-// A completer a chaque article publie (chroniques 2 et 3 ajoutees le 26/11).
+// Les URL attendues dans le sitemap, dans n'importe quel ordre.
+// A completer a chaque article publie.
 const SITEMAP_ATTENDU = [
   `${CANONIQUE}/`,
   `${CANONIQUE}/cv`,
@@ -46,6 +46,7 @@ const SITEMAP_ATTENDU = [
   `${CANONIQUE}/actualites/maitrise-dependances-01`,
   `${CANONIQUE}/actualites/maitrise-dependances-02`,
   `${CANONIQUE}/actualites/maitrise-dependances-03`,
+  `${CANONIQUE}/actualites/maitrise-dependances-04`,
   `${CANONIQUE}/actualites/transformation-equipes`,
   `${CANONIQUE}/actualites/dsi-business-partner`,
   `${CANONIQUE}/actualites/souverainete-numerique`,
