@@ -63,7 +63,6 @@ async function allerA(page, url) {
 /**
  * Attendus par type de page.
  * Ajouter ici chaque nouvel article publie.
- * Chroniques 2 et 3 ajoutees le 26/11/2026 — la liste couvre desormais 10 routes.
  */
 const PAGES = [
   { chemin: '/',             type: 'accueil',     titre: /^Valeurs IT \|/,            ogType: 'website', jsonLd: ['ProfessionalService'] },
@@ -72,6 +71,7 @@ const PAGES = [
   { chemin: '/actualites/maitrise-dependances-01', type: 'article', titre: /\| Valeurs IT$/, ogType: 'article', jsonLd: ['ProfessionalService', 'Article'] },
   { chemin: '/actualites/maitrise-dependances-02', type: 'article', titre: /\| Valeurs IT$/, ogType: 'article', jsonLd: ['ProfessionalService', 'Article'] },
   { chemin: '/actualites/maitrise-dependances-03', type: 'article', titre: /\| Valeurs IT$/, ogType: 'article', jsonLd: ['ProfessionalService', 'Article'] },
+  { chemin: '/actualites/maitrise-dependances-04', type: 'article', titre: /^Réversibilité : votre plan B est-il testé \? \| Valeurs IT$/, ogType: 'article', jsonLd: ['ProfessionalService', 'Article'] },
   { chemin: '/actualites/transformation-equipes',  type: 'article', titre: /\| Valeurs IT$/, ogType: 'article', jsonLd: ['ProfessionalService', 'Article'] },
   { chemin: '/actualites/dsi-business-partner',    type: 'article', titre: /\| Valeurs IT$/, ogType: 'article', jsonLd: ['ProfessionalService', 'Article'] },
   { chemin: '/actualites/souverainete-numerique',  type: 'article', titre: /\| Valeurs IT$/, ogType: 'article', jsonLd: ['ProfessionalService', 'Article'] },

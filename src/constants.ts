@@ -53,6 +53,108 @@ export const SITE_CONTENT = {
   },
   news: [
   {
+    id: "maitrise-dependances-04",
+    title: "La réversibilité numérique : votre plan B est-il réellement opérationnel ?",
+    seoTitle: "Réversibilité : votre plan B est-il testé ?",
+    excerpt: "Une clause de réversibilité ne suffit pas. Comment vérifier que le plan B est juridiquement, techniquement et humainement activable, et à quel coût.",
+    date: "1 décembre 2026",
+    category: "Stratégie & cybersécurité",
+    image: "/reversibilite-reunion.webp",
+    shareImage: "/reversibilite-reunion-social.jpg",
+    imageAlt: "Équipe de direction étudiant un scénario de réversibilité technologique",
+    seoDetails: {
+      datePublished: "2026-12-01",
+      dateModified: "2026-12-01",
+      inLanguage: "fr-FR",
+    },
+    content: `Dans mes fonctions de DSI, notamment à Paris 2024, la continuité d'activité a toujours occupé une place centrale dans les décisions technologiques.
+
+Cette expérience nourrit ma conviction : une décision technologique ne doit pas seulement être évaluée au regard de ce qu'elle permet aujourd'hui, mais aussi des marges de manœuvre qu'elle nous laisse demain.
+
+Lorsque nous choisissons un fournisseur, nous consacrons beaucoup de temps à évaluer sa solution, ses fonctionnalités, ses engagements et ses coûts. Nous en consacrons généralement moins à préparer les conditions dans lesquelles nous pourrions nous en séparer.
+
+Pourtant, cette capacité de sortie constitue l'un des fondements de notre autonomie stratégique.
+
+## Récupérer ses données ne suffit pas
+
+Imaginons qu'un fournisseur vous restitue l'intégralité de vos données. Les fichiers sont exploitables, mais vous ne disposez plus des règles de gestion, des configurations, des droits d'accès ou des interfaces nécessaires au fonctionnement de votre activité.
+
+Pouvez-vous réellement considérer que la réversibilité est assurée ?
+
+Pour un dirigeant, le sujet n'est pas simplement de récupérer un patrimoine numérique. Il est de pouvoir poursuivre l'activité de son organisation.
+
+C'est à partir du service métier, de sa criticité et de ses exigences de continuité que doit être construit le scénario de sortie.
+
+## Transformer le droit de sortie en capacité opérationnelle
+
+Une clause contractuelle de réversibilité est nécessaire. Elle ne constitue pas, à elle seule, une garantie opérationnelle.
+
+Je considère que quatre dimensions doivent être réunies :
+
+- Une capacité juridique à récupérer et à exploiter les éléments nécessaires.
+- Une architecture technique permettant leur transfert et leur réutilisation.
+- Des compétences disponibles pour conduire la transition.
+- Une organisation capable d'assurer la continuité du service.
+
+La faiblesse d'une seule de ces dimensions peut remettre en cause l'ensemble du dispositif.
+
+Il faut également examiner les dépendances de l'alternative envisagée. Changer de fournisseur ne réduit pas nécessairement le risque si les deux solutions reposent sur les mêmes composants critiques.
+
+## Tester la réversibilité comme on teste la continuité d'activité
+
+Un plan de continuité que l'on ne teste jamais offre peu de garanties. Pourquoi en serait-il autrement pour la réversibilité ?
+
+Je recommande de sélectionner un service critique et de réaliser un exercice de reprise sur un périmètre représentatif.
+
+L'objectif est de vérifier que les données peuvent être récupérées, que les traitements peuvent être reproduits, que les utilisateurs retrouvent leurs droits et que le métier valide le résultat.
+
+Cet exercice doit aussi permettre de mesurer le temps nécessaire, les compétences mobilisées et les difficultés rencontrées.
+
+Un pilote ne garantit pas la réussite d'une migration complète. Il permet néanmoins de remplacer des hypothèses par des faits et d'identifier les investissements nécessaires.
+
+## Donner une réalité économique au plan B
+
+Changer de fournisseur a un coût.
+
+Au-delà du prix de la solution cible, il faut intégrer les adaptations techniques, la migration, les tests, la formation, la mobilisation des équipes et la coexistence temporaire des environnements.
+
+Ces éléments doivent être connus suffisamment tôt pour permettre un véritable arbitrage de direction générale.
+
+Les travaux du Do Tank Alliancy sur la maîtrise des dépendances technologiques, que j'ai animé, recommandent notamment d'anticiper les échéances contractuelles de 18 à 24 mois, selon la complexité du périmètre.
+
+Cette anticipation permet de construire une alternative crédible, mais aussi de mieux négocier avec son fournisseur actuel.
+
+La capacité à partir ne signifie pas que l'on doit partir. Elle permet de choisir de rester.
+
+## Faire de la réversibilité une responsabilité collective
+
+La réversibilité ne relève ni exclusivement de la DSI, ni exclusivement des achats ou du juridique.
+
+Elle doit associer les métiers, la direction financière, les équipes techniques et les responsables de la relation fournisseur.
+
+Il appartient à la DSI d'objectiver les scénarios, les risques et les conditions de leur mise en œuvre. Il appartient à la direction générale d'arbitrer les moyens à consacrer à cette capacité de sortie.
+
+## Par où commencer ?
+
+Lors de votre prochain comité de direction ou comité des risques, choisissez un fournisseur numérique critique et posez quatre questions :
+
+- Quel service devons-nous être capables de reprendre ?
+- Qui serait en mesure d'organiser cette reprise ?
+- De combien de temps et de quel budget aurions-nous besoin ?
+- Sur quelles preuves reposent nos réponses ?
+
+Les réponses encore hypothétiques constituent autant de sujets de travail.
+
+La maîtrise de nos dépendances technologiques passe par cette capacité à transformer une possibilité contractuelle en une option réellement activable.
+
+La liberté de choisir un fournisseur ne vaut que si l'on conserve la capacité de le quitter.
+
+---
+
+Cette réflexion prolonge les enseignements du Do Tank Alliancy sur la maîtrise des dépendances numériques et ma quatrième chronique, [Réversibilité : êtes-vous réellement capable de changer de fournisseur ?](https://alliancy.fr/reversibilite-etes-vous-reellement-capable-de-changer-de-fournisseur-34251b13-7f7b-45e8-88be-db9652a26781).
+`
+  },
+  {
     id: "maitrise-dependances-02",
     title: "Dépendances technologiques : savez-vous vraiment de qui vous dépendez ?",
     seoTitle: "Dépendances IT : identifier les risques",

@@ -14,6 +14,7 @@ export default function ArticleView() {
   const articleImageAlt = articleMeta?.imageAlt || article?.title || "Valeurs IT";
   const articleSeoTitle = articleMeta?.seoTitle || article?.title || "Valeurs IT";
   const articleShareImage = articleMeta?.shareImage || article?.image || "";
+  const seoDetails = article?.seoDetails;
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -27,6 +28,7 @@ export default function ArticleView() {
     const shareImageType = articleShareImage.toLowerCase().endsWith(".png") ? "image/png" : articleShareImage.toLowerCase().endsWith(".svg") ? "image/svg+xml" : "image/jpeg";
     const previousTitle = document.title;
     document.title = `${articleSeoTitle} | Valeurs IT`;
+    const socialTitle = seoDetails ? document.title : article.title;
 
     const restoreMeta: Array<() => void> = [];
     const updateMeta = (selector: string, content: string) => {
@@ -42,14 +44,14 @@ export default function ArticleView() {
 
     updateMeta('meta[name="description"]', article.excerpt);
     updateMeta('meta[property="og:type"]', "article");
-    updateMeta('meta[property="og:title"]', article.title);
+    updateMeta('meta[property="og:title"]', socialTitle);
     updateMeta('meta[property="og:description"]', article.excerpt);
     updateMeta('meta[property="og:url"]', canonicalUrl);
     updateMeta('meta[property="og:image"]', shareImageUrl);
     updateMeta('meta[property="og:image:secure_url"]', shareImageUrl);
     updateMeta('meta[property="og:image:type"]', shareImageType);
     updateMeta('meta[property="og:image:alt"]', articleImageAlt);
-    updateMeta('meta[name="twitter:title"]', article.title);
+    updateMeta('meta[name="twitter:title"]', socialTitle);
     updateMeta('meta[name="twitter:description"]', article.excerpt);
     updateMeta('meta[name="twitter:image"]', shareImageUrl);
     updateMeta('meta[name="twitter:image:alt"]', articleImageAlt);
@@ -63,12 +65,14 @@ export default function ArticleView() {
     schema.textContent = JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: article.title,
+      headline: seoDetails ? articleSeoTitle : article.title,
       description: article.excerpt,
-      datePublished: article.id === "maitrise-dependances-01" ? "2026-11-10" : article.id === "maitrise-dependances-02" ? "2026-11-17" : article.id === "maitrise-dependances-03" ? "2026-11-24" : article.id === "souverainete-numerique" ? "2025-11-17" : article.id === "paris-2024" ? "2024-10-17" : undefined,
+      datePublished: seoDetails?.datePublished ?? (article.id === "maitrise-dependances-01" ? "2026-11-10" : article.id === "maitrise-dependances-02" ? "2026-11-17" : article.id === "maitrise-dependances-03" ? "2026-11-24" : article.id === "souverainete-numerique" ? "2025-11-17" : article.id === "paris-2024" ? "2024-10-17" : undefined),
+      dateModified: seoDetails?.dateModified,
+      inLanguage: seoDetails?.inLanguage,
       author: { "@type": "Person", name: "Alain Nguyen" },
       publisher: { "@type": "Organization", name: "Valeurs IT" },
-      mainEntityOfPage: canonicalUrl,
+      mainEntityOfPage: seoDetails ? { "@type": "WebPage", "@id": canonicalUrl } : canonicalUrl,
       image: shareImageUrl
     });
     document.head.appendChild(schema);
@@ -82,7 +86,7 @@ export default function ArticleView() {
       }
       schema.remove();
     };
-  }, [article, articleSeoTitle, articleShareImage]);
+  }, [article, articleImageAlt, articleSeoTitle, articleShareImage, seoDetails]);
 
   if (!article) {
     return <Navigate to="/" replace />;
