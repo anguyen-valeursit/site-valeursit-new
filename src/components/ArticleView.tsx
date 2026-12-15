@@ -6,15 +6,18 @@ import ReactMarkdown from "react-markdown";
 import { SITE_CONTENT, SITE_URL } from "../constants";
 import Header from "./Header";
 import Footer from "./Footer";
+import { dossierForArticle } from "../dossiers";
 
 export default function ArticleView() {
   const { id } = useParams();
   const article = SITE_CONTENT.news.find(item => item.id === id);
-  const articleMeta = article as (typeof article & { imageAlt?: string; seoTitle?: string; shareImage?: string }) | undefined;
+  const articleMeta = article as (typeof article & { imageAlt?: string; seoTitle?: string; shareImage?: string; seoDescription?: string; date?: string }) | undefined;
   const articleImageAlt = articleMeta?.imageAlt || article?.title || "Valeurs IT";
   const articleSeoTitle = articleMeta?.seoTitle || article?.title || "Valeurs IT";
   const articleShareImage = articleMeta?.shareImage || article?.image || "";
-  const seoDetails = article?.seoDetails;
+  const seoDetails = article?.seoDetails as { datePublished?: string; dateModified?: string; inLanguage?: string } | undefined;
+  const description = articleMeta?.seoDescription || article?.excerpt || "";
+  const series = dossierForArticle(id);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -25,7 +28,7 @@ export default function ArticleView() {
     if (!article) return;
     const canonicalUrl = `${SITE_URL}/actualites/${article.id}`;
     const shareImageUrl = articleShareImage.startsWith("http") ? articleShareImage : `${SITE_URL}${articleShareImage}`;
-    const shareImageType = articleShareImage.toLowerCase().endsWith(".png") ? "image/png" : articleShareImage.toLowerCase().endsWith(".svg") ? "image/svg+xml" : "image/jpeg";
+    const shareImageType = articleShareImage.toLowerCase().endsWith(".png") ? "image/png" : articleShareImage.toLowerCase().endsWith(".svg") ? "image/svg+xml" : articleShareImage.toLowerCase().endsWith(".webp") ? "image/webp" : "image/jpeg";
     const previousTitle = document.title;
     document.title = `${articleSeoTitle} | Valeurs IT`;
     const socialTitle = seoDetails ? document.title : article.title;
@@ -42,17 +45,19 @@ export default function ArticleView() {
       });
     };
 
-    updateMeta('meta[name="description"]', article.excerpt);
+    updateMeta('meta[name="description"]', description);
     updateMeta('meta[property="og:type"]', "article");
     updateMeta('meta[property="og:title"]', socialTitle);
-    updateMeta('meta[property="og:description"]', article.excerpt);
+    updateMeta('meta[property="og:description"]', description);
     updateMeta('meta[property="og:url"]', canonicalUrl);
     updateMeta('meta[property="og:image"]', shareImageUrl);
     updateMeta('meta[property="og:image:secure_url"]', shareImageUrl);
     updateMeta('meta[property="og:image:type"]', shareImageType);
+    updateMeta('meta[property="og:image:width"]', "1200");
+    updateMeta('meta[property="og:image:height"]', "630");
     updateMeta('meta[property="og:image:alt"]', articleImageAlt);
     updateMeta('meta[name="twitter:title"]', socialTitle);
-    updateMeta('meta[name="twitter:description"]', article.excerpt);
+    updateMeta('meta[name="twitter:description"]', description);
     updateMeta('meta[name="twitter:image"]', shareImageUrl);
     updateMeta('meta[name="twitter:image:alt"]', articleImageAlt);
 
@@ -65,17 +70,30 @@ export default function ArticleView() {
     schema.textContent = JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: seoDetails ? articleSeoTitle : article.title,
-      description: article.excerpt,
+      headline: article.title,
+      description,
       datePublished: seoDetails?.datePublished ?? (article.id === "maitrise-dependances-01" ? "2026-11-10" : article.id === "maitrise-dependances-02" ? "2026-11-17" : article.id === "maitrise-dependances-03" ? "2026-11-24" : article.id === "souverainete-numerique" ? "2025-11-17" : article.id === "paris-2024" ? "2024-10-17" : undefined),
       dateModified: seoDetails?.dateModified,
-      inLanguage: seoDetails?.inLanguage,
+      inLanguage: seoDetails?.inLanguage ?? "fr-FR",
       author: { "@type": "Person", name: "Alain Nguyen" },
       publisher: { "@type": "Organization", name: "Valeurs IT" },
       mainEntityOfPage: seoDetails ? { "@type": "WebPage", "@id": canonicalUrl } : canonicalUrl,
-      image: shareImageUrl
+      image: shareImageUrl,
+      isPartOf: series ? { "@type": "CollectionPage", "@id": SITE_URL + series.dossier.path, name: series.dossier.title } : undefined,
     });
     document.head.appendChild(schema);
+    const breadcrumbs = series ? document.createElement("script") : null;
+    if (breadcrumbs && series) {
+      breadcrumbs.type = "application/ld+json";
+      breadcrumbs.textContent = JSON.stringify({
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Dossier", item: SITE_URL + series.dossier.path },
+          { "@type": "ListItem", position: 2, name: article.title, item: canonicalUrl },
+        ],
+      });
+      document.head.appendChild(breadcrumbs);
+    }
 
     return () => {
       document.title = previousTitle;
@@ -85,8 +103,9 @@ export default function ArticleView() {
         else canonical.setAttribute("href", previousCanonical);
       }
       schema.remove();
+      breadcrumbs?.remove();
     };
-  }, [article, articleImageAlt, articleSeoTitle, articleShareImage, seoDetails]);
+  }, [article, articleImageAlt, articleSeoTitle, articleShareImage, seoDetails, description, series?.dossier]);
 
   if (!article) {
     return <Navigate to="/" replace />;
@@ -98,12 +117,12 @@ export default function ArticleView() {
 
   const handleCopyLink = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(`${SITE_URL}/actualites/${article.id}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
       const textArea = document.createElement("textarea");
-      textArea.value = window.location.href;
+      textArea.value = `${SITE_URL}/actualites/${article.id}`;
       document.body.appendChild(textArea);
       textArea.select();
       document.execCommand("copy");
@@ -119,7 +138,7 @@ export default function ArticleView() {
         await navigator.share({
           title: `${article.title} | Valeurs IT`,
           text: article.excerpt,
-          url: window.location.href,
+          url: `${SITE_URL}/actualites/${article.id}`,
         });
       } catch {
         // User cancelled or aborted sharing
@@ -129,7 +148,7 @@ export default function ArticleView() {
     }
   };
 
-  const currentUrl = typeof window !== "undefined" ? window.location.href : `https://valeurs-it.com/actualites/${article.id}`;
+  const currentUrl = `${SITE_URL}/actualites/${article.id}`;
   const linkedinShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(currentUrl)}`;
 
   return (
@@ -139,7 +158,11 @@ export default function ArticleView() {
       <main className="flex-grow pt-32 pb-24">
         <article className="max-w-4xl mx-auto px-6">
           {/* Breadcrumbs */}
-          <nav className="mb-12">
+          {series && <nav aria-label="Dossier" className="mb-8 flex flex-wrap items-center gap-4 text-sm">
+            <Link to={series.dossier.path} className="font-bold underline">Retour au dossier</Link>
+            <span className="text-gray-600">Chronique {series.index + 1}/6 — Regard de DSI</span>
+          </nav>}
+          {!series && <nav className="mb-12">
             <Link 
               to="/#actualites" 
               className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-gray-400 hover:text-primary transition-colors group"
@@ -147,7 +170,7 @@ export default function ArticleView() {
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
               Retour aux actualités
             </Link>
-          </nav>
+          </nav>}
 
           {/* Header */}
           <header className="mb-16">
@@ -161,9 +184,9 @@ export default function ArticleView() {
                   <Tag className="w-3 h-3" />
                   {article.category}
                 </div>
-                {article.date && <div className="flex items-center gap-2 text-sm text-gray-400">
+                {articleMeta?.date && <div className="flex items-center gap-2 text-sm text-gray-400">
                   <Calendar className="w-4 h-4" />
-                  {article.date}
+                  {articleMeta.date}
                 </div>}
                 <div className="flex items-center gap-2 text-sm text-gray-400">
                   <Clock className="w-4 h-4" />
@@ -274,6 +297,16 @@ export default function ArticleView() {
               </button>
             </div>
           </footer>
+          {series && <nav aria-label="Navigation des chroniques" className="mt-12 pt-8 border-t border-gray-200 grid gap-5 md:grid-cols-2">
+            {series.previous && <Link to={`/actualites/${series.previous.id}`} className="rounded-2xl bg-paper p-5 hover:underline">
+              <span className="block text-sm text-gray-600">Chronique précédente</span><strong>{series.previous.title}</strong>
+            </Link>}
+            {series.next && <Link to={`/actualites/${series.next.id}`} className="rounded-2xl bg-paper p-5 hover:underline">
+              <span className="block text-sm text-gray-600">Chronique suivante</span><strong>{series.next.title}</strong>
+            </Link>}
+            <Link to={series.dossier.path} className="font-bold underline">Voir le dossier complet</Link>
+            {!series.next && <Link to="/#contact" className="font-bold underline">Échanger sur vos enjeux avec Valeurs IT</Link>}
+          </nav>}
         </article>
       </main>
 

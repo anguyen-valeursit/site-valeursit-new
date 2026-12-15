@@ -36,6 +36,22 @@
   @apply mb-10 text-lg leading-relaxed;
 }
 
+.markdown-body ul {
+  @apply list-disc pl-7 mb-10 space-y-3;
+}
+
+.markdown-body ol {
+  @apply list-decimal pl-7 mb-10 space-y-3;
+}
+
+.markdown-body li {
+  @apply text-lg leading-relaxed;
+}
+
+.markdown-body a {
+  @apply underline text-primary;
+}
+
 .markdown-body blockquote {
   @apply border-l-8 border-accent pl-10 my-16 italic bg-paper/30 py-10 rounded-r-[32px] shadow-sm;
 }

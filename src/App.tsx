@@ -11,6 +11,7 @@ import DownloadForm from "./components/DownloadForm";
 import ContactForm from "./components/ContactForm";
 import AdminDashboard from "./components/AdminDashboard";
 import ArticleView from "./components/ArticleView";
+import DossierView from "./components/DossierView";
 import Footer from "./components/Footer";
 import LegalModal from "./components/LegalModal";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -160,6 +161,7 @@ export default function App() {
         <Route path="/temoignage" element={<Navigate to="/livre-blanc" replace />} />
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/actualites/:id" element={<ArticleView />} />
+        <Route path="/dossiers/:id" element={<DossierView />} />
         <Route path="*" element={
           <div className="min-h-screen flex flex-col">
             <Header />

@@ -3,6 +3,8 @@
 // l'origine varie selon que le visiteur arrive par valeurs-it.com ou par
 // www.valeurs-it.com, ce qui fait declarer deux URL canoniques differentes
 // pour une meme page et divise le signal transmis aux moteurs.
+import { DEPENDANCE_ARTICLES } from "./dependanceArticles";
+
 export const SITE_URL = "https://valeurs-it.com";
 
 export const SITE_CONTENT = {
@@ -52,6 +54,7 @@ export const SITE_CONTENT = {
     charter: "https://drive.google.com/file/d/1LLOfzW5wRMKHUagrfXTABpX1d5h9yzNe/view?usp=drive_link"
   },
   news: [
+  ...DEPENDANCE_ARTICLES,
   {
     id: "maitrise-dependances-04",
     title: "La réversibilité numérique : votre plan B est-il réellement opérationnel ?",

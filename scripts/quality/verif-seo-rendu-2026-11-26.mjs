@@ -72,6 +72,9 @@ const PAGES = [
   { chemin: '/actualites/maitrise-dependances-02', type: 'article', titre: /\| Valeurs IT$/, ogType: 'article', jsonLd: ['ProfessionalService', 'Article'] },
   { chemin: '/actualites/maitrise-dependances-03', type: 'article', titre: /\| Valeurs IT$/, ogType: 'article', jsonLd: ['ProfessionalService', 'Article'] },
   { chemin: '/actualites/maitrise-dependances-04', type: 'article', titre: /^Réversibilité : votre plan B est-il testé \? \| Valeurs IT$/, ogType: 'article', jsonLd: ['ProfessionalService', 'Article'] },
+  { chemin: '/actualites/maitrise-dependances-05', type: 'article', titre: /\| Valeurs IT$/, ogType: 'article', jsonLd: ['ProfessionalService', 'Article', 'BreadcrumbList'] },
+  { chemin: '/actualites/maitrise-dependances-06', type: 'article', titre: /\| Valeurs IT$/, ogType: 'article', jsonLd: ['ProfessionalService', 'Article', 'BreadcrumbList'] },
+  { chemin: '/dossiers/maitrise-dependances-technologiques', type: 'dossier', titre: /^Maîtriser ses dépendances technologiques \| Valeurs IT$/, ogType: 'website', jsonLd: ['ProfessionalService', 'CollectionPage', 'ItemList', 'BreadcrumbList'] },
   { chemin: '/actualites/transformation-equipes',  type: 'article', titre: /\| Valeurs IT$/, ogType: 'article', jsonLd: ['ProfessionalService', 'Article'] },
   { chemin: '/actualites/dsi-business-partner',    type: 'article', titre: /\| Valeurs IT$/, ogType: 'article', jsonLd: ['ProfessionalService', 'Article'] },
   { chemin: '/actualites/souverainete-numerique',  type: 'article', titre: /\| Valeurs IT$/, ogType: 'article', jsonLd: ['ProfessionalService', 'Article'] },
@@ -89,7 +92,10 @@ async function lireMeta(page) {
   return page.evaluate(() => {
     const m = s => document.head.querySelector(s)?.getAttribute('content') ?? null;
     const ld = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
-      .map(s => { try { return JSON.parse(s.textContent)['@type']; } catch { return 'ILLISIBLE'; } });
+      .flatMap(s => { try {
+        const data = JSON.parse(s.textContent);
+        return (data['@graph'] || [data]).map(node => node['@type']);
+      } catch { return ['ILLISIBLE']; } });
     return {
       titre: document.title,
       description: m('meta[name="description"]'),
@@ -107,6 +113,12 @@ async function lireMeta(page) {
 (async () => {
   const navigateur = await chromium.launch();
   const page = await navigateur.newPage();
+  if (['localhost', '127.0.0.1'].includes(new URL(SITE).hostname)) {
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url());
+      return url.origin === new URL(SITE).origin ? route.continue() : route.abort();
+    });
+  }
 
   // Cible joignable ? Un echec reseau ici n'est pas une regression SEO : on sort en 2.
   try {
