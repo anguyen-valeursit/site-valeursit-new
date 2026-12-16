@@ -50,7 +50,7 @@ export default function DossierView() {
     script.textContent = JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
-        { "@type": "CollectionPage", "@id": url, name: dossier.title, description: dossier.description, inLanguage: "fr-FR", image },
+        { "@type": "CollectionPage", "@id": url, name: dossier.title, description: dossier.description, inLanguage: "fr-FR", image, datePublished: dossier.datePublished, dateModified: dossier.dateModified },
         { "@type": "ItemList", itemListElement: dossier.steps.map((step, i) => ({
           "@type": "ListItem", position: i + 1, url: `${SITE_URL}/actualites/${step.id}`,
           name: SITE_CONTENT.news.find(a => a.id === step.id)?.title,
@@ -80,6 +80,7 @@ export default function DossierView() {
         <header className="grid lg:grid-cols-2 gap-10 items-center mb-20">
           <div>
             <p className="text-accent font-bold uppercase tracking-widest text-sm mb-5">Dossier — Regard de DSI</p>
+            <p className="text-sm text-gray-600 mb-3">Dossier achevé le {dossier.date}</p>
             <h1 className="text-4xl md:text-6xl text-primary leading-tight mb-6">{dossier.title}</h1>
             <p className="text-xl text-gray-600 leading-relaxed">{dossier.description}</p>
           </div>
@@ -100,6 +101,7 @@ export default function DossierView() {
                 <img src={article.image} alt="" className="w-full aspect-[16/10] object-cover" />
                 <div className="p-6 flex flex-col flex-1">
                   <p className="text-sm font-bold text-accent mb-2">{String(i + 1).padStart(2, "0")}/06 · {step.theme}</p>
+                  {"date" in article && article.date && <p className="text-sm text-gray-600 mb-2">{article.date}</p>}
                   <h3 className="text-xl mb-3">{article.title}</h3>
                   <p className="text-gray-600 mb-5">{article.excerpt}</p>
                   <Link to={`/actualites/${step.id}`} className="mt-auto font-bold inline-flex items-center gap-2 text-primary underline">
