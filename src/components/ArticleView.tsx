@@ -305,7 +305,7 @@ export default function ArticleView() {
               <span className="block text-sm text-gray-600">Chronique suivante</span><strong>{series.next.title}</strong>
             </Link>}
             <Link to={series.dossier.path} className="font-bold underline">Voir le dossier complet</Link>
-            {!series.next && <Link to="/#contact" className="font-bold underline">Échanger sur vos enjeux avec Valeurs IT</Link>}
+            {!series.next && <Link to="/#contact" className="font-bold underline">Échangeons sur vos enjeux avec Valeurs IT</Link>}
           </nav>}
         </article>
       </main>

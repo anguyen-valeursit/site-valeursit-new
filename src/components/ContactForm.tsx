@@ -92,7 +92,7 @@ export default function ContactForm() {
               Parlons de vos projets technologiques.
             </h3>
             <p className="text-lg text-gray-600 mb-12 leading-relaxed">
-              Vous avez un projet, une question ou vous souhaitez simplement échanger sur les enjeux de l'IT ? N'hésitez pas à nous contacter via le formulaire ou directement sur LinkedIn.
+              Vous avez un projet, une question ou vous souhaitez simplement échanger sur les enjeux de l'IT ou bénéficier d'un retour d'expérience des Jeux de Paris 2024 ? N'hésitez pas à nous contacter via le formulaire ou directement sur LinkedIn.
             </p>
             
             <div className="space-y-8">

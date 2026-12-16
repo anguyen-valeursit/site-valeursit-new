@@ -78,7 +78,7 @@ try {
     await page.locator("h1").first().waitFor();
     assert.equal(new URL(page.url()).pathname, "/cv");
     await visit(dossier);
-    await page.getByRole("link", { name: "Échanger sur vos enjeux" }).click();
+    await page.getByRole("link", { name: "Échangeons sur vos enjeux" }).click();
     await page.locator("#contact").waitFor();
     if (width < 768) {
       await page.getByRole("button", { name: "Ouvrir le menu" }).click();

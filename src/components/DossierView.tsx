@@ -130,7 +130,7 @@ export default function DossierView() {
             <li>La réversibilité et la continuité d'activité.</li>
             <li>La construction d'une trajectoire de transformation.</li>
           </ul>
-          <Link to="/#contact" className="inline-flex items-center gap-2 bg-accent text-primary rounded-full px-6 py-3 font-bold">Échanger sur vos enjeux <ArrowRight size={18} /></Link>
+          <Link to="/#contact" className="inline-flex items-center gap-2 bg-accent text-primary rounded-full px-6 py-3 font-bold">Échangeons sur vos enjeux <ArrowRight size={18} /></Link>
         </section>
       </div>
     </main>
