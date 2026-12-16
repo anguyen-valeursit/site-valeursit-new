@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { db, auth } from "../firebase";
 import { collection, onSnapshot, query, orderBy } from "firebase/firestore";
 import { SITE_CONTENT } from "../constants";
+import { DEPENDANCES } from "../dossiers";
 
 enum OperationType {
   CREATE = 'create',
@@ -66,6 +67,7 @@ interface NewsItem {
   image: string;
   link?: string;
   content?: string;
+  internalPath?: string;
 }
 
 const FRENCH_MONTHS: Record<string, number> = {
@@ -101,8 +103,20 @@ function sortNewsDesc(items: NewsItem[]): NewsItem[] {
 }
 
 export default function News() {
-  const [news, setNews] = useState<NewsItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [news, setNews] = useState<NewsItem[]>(() => sortNewsDesc(SITE_CONTENT.news));
+
+  const seriesIds = new Set(DEPENDANCES.steps.map(step => step.id));
+  const seriesNews = news.filter(item => seriesIds.has(item.id));
+  const dossierDate = seriesNews.reduce<NewsItem | undefined>((latest, item) =>
+    !latest || parseNewsDate(item.date) > parseNewsDate(latest.date) ? item : latest, undefined)?.date;
+  const displayNews = sortNewsDesc([
+    ...news.filter(item => !seriesIds.has(item.id)),
+    ...(seriesNews.length ? [{
+      id: "dossier-dependances", title: DEPENDANCES.title, excerpt: DEPENDANCES.summary,
+      category: "Dossier — 6 chroniques", image: DEPENDANCES.image,
+      internalPath: DEPENDANCES.path, date: dossierDate,
+    }] : []),
+  ]);
 
   useEffect(() => {
     const path = 'news';
@@ -121,12 +135,9 @@ export default function News() {
       const uniqueNews = Array.from(new Map(allNews.map(item => [item.id, item])).values());
       
       setNews(sortNewsDesc(uniqueNews));
-      setLoading(false);
     }, (error) => {
-      handleFirestoreError(error, OperationType.GET, path);
-      // Even if firestore fails, show static news
+      console.warn("Actualités distantes indisponibles", error.code);
       setNews(sortNewsDesc(SITE_CONTENT.news));
-      setLoading(false);
     });
 
     return () => unsubscribe();
@@ -151,13 +162,9 @@ export default function News() {
           </a>
         </div>
         
-        {loading ? (
-          <div className="flex justify-center py-20">
-            <div className="w-10 h-10 border-4 border-accent border-t-transparent rounded-full animate-spin" />
-          </div>
-        ) : news.length > 0 ? (
+        {displayNews.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {news.map((item, index) => (
+            {displayNews.map((item, index) => (
               <motion.article
                 key={item.id}
                 initial={{ opacity: 0, y: 30 }}
@@ -193,7 +200,11 @@ export default function News() {
                     {item.excerpt}
                   </p>
                   
-                  {item.link ? (
+                  {item.internalPath ? (
+                    <Link to={item.internalPath} className="inline-flex items-center gap-2 font-bold text-sm uppercase tracking-widest text-primary">
+                      Découvrir le dossier <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  ) : item.link ? (
                     <a
                       href={item.link}
                       target="_blank"
